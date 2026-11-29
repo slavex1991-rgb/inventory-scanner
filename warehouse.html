@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Склад 2.0 · v35</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Склад 2.0 · v37</title>
 <style>
 :root{color-scheme:light;--bg:#f3f6fa;--surface:#fff;--ink:#172438;--muted:#64748b;--border:#dfe6ef;--primary:#2563eb;--primary-dark:#1d4ed8;--navy:#14243b;--radius:16px;--shadow:0 2px 6px #17243808,0 12px 32px #17243806}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}header{background:var(--navy);color:white;padding:18px max(24px,calc((100vw - 1440px)/2 + 30px));display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}header h1{font-size:20px;letter-spacing:-.025em;margin:0;line-height:1.25}.brand{display:flex;gap:12px;align-items:center}.brand-mark{width:42px;height:42px;border-radius:12px;background:#2563eb;display:grid;place-items:center;flex:none}.brand-mark svg{width:25px;height:25px}.brand-sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b1c2dc;margin:4px 0 0}#identity{font-size:12px;color:#dce8fa;overflow-wrap:anywhere;text-align:right;max-width:45%}#identity:not(:empty){border:1px solid #ffffff24;background:#ffffff0b;padding:8px 12px;border-radius:12px}
@@ -11,7 +11,8 @@ main{max-width:1440px;margin:auto;padding:24px 30px 48px}.card{background:var(--
 @media(max-width:800px){header{padding:14px 16px;min-height:65px}header h1{font-size:17px}.brand-mark{width:36px;height:36px}.brand-sub{font-size:9px}#identity{max-width:44%;font-size:11px}main{padding:14px 12px 30px}#app{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}nav{grid-column:1;grid-row:auto;position:static;flex-direction:row;flex-wrap:wrap;gap:5px;padding:8px}nav button{flex:1 1 auto;justify-content:center;font-size:13px;padding:10px 8px;gap:6px}nav #refresh{margin:0;padding:10px 8px;border:0;border-radius:10px}.nav-caption{display:none}.stats,.tab{grid-column:1}.stats{gap:7px}.stat{padding:11px 10px}.stat strong{font-size:23px}.stats .stat .muted{font-size:11px}.stats .stat:before{margin-bottom:8px;width:20px}.split{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.stats{padding:0}#login{margin:32px auto;padding:23px}#details{scroll-margin-top:12px}}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#addForm .grid{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.number-preview .stat{padding:12px}.number-preview strong{font-size:24px}#addForm>.actions button{flex:1 1 135px}input,select,textarea{font-size:16px}nav button svg{width:16px;height:16px}h2{font-size:19px}.warning{font-size:12px}#identity:not(:empty){padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{body>*{display:none!important}#printArea{display:flex!important;align-items:center;justify-content:center;gap:3mm;font-size:18pt;font-weight:bold}@page{margin:0;size:62mm 29mm}}
+#labelPreview{position:fixed;inset:0;z-index:1100;background:#101827b5;display:flex;align-items:center;justify-content:center;padding:16px}#labelPreview[hidden]{display:none!important}.label-dialog{background:white;width:min(100%,440px);border-radius:16px;padding:20px;box-shadow:0 14px 60px #0005;max-height:90dvh;overflow:auto}.label-dialog canvas{display:block;width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px}.label-dialog .actions{align-items:stretch}.label-dialog .actions button,.label-dialog .actions a{flex:1 1 130px}.label-dialog a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#34445b;border:1px solid #cbd5e1;border-radius:10px;padding:11px;font-weight:650}.label-dialog #labelPrintError{color:#a12525;white-space:pre-wrap}.label-dialog #labelPrintError:empty{display:none}
+@media print{html,body{margin:0!important;padding:0!important;background:#fff!important;width:62mm!important;height:29mm!important;overflow:hidden!important}body>*{display:none!important}body>#printArea{display:block!important;position:absolute!important;top:0;left:0;width:62mm;height:29mm;margin:0;padding:0;background:#fff;break-inside:avoid}#printArea canvas{display:block!important;width:62mm!important;height:29mm!important;max-width:none!important;margin:0;border:0} @page{margin:0;size:62mm 29mm}}
 nav button{white-space:normal;line-height:1.25}nav button span{min-width:0;overflow-wrap:normal}.number-preview .muted{display:block;min-height:2.8em}@media(max-width:800px){nav button{flex:1 1 125px}.stats .stat .muted{overflow-wrap:anywhere}}
 
 nav button[data-tab="pending"],nav button[data-tab="salesHistory"],nav button[data-tab="salesStats"]{white-space:normal;line-height:1.25}.sale-entry{padding:16px 0;border-bottom:1px solid #e2e8f0}.sale-entry h3{margin:0 0 8px}.sale-entry p{margin:5px 0 10px}.sale-head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}.sale-head strong:last-child{white-space:nowrap;color:#1d4ed8}.sales-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.sales-metrics .stat{padding:14px;border:1px solid #e2e8f0;border-radius:12px}.sales-metrics strong{display:block;font-size:1.5rem}.sales-chart{margin:18px 0;padding:16px;border:1px solid #e2e8f0;border-radius:14px}.sales-chart svg{width:100%;height:auto;display:block}.sales-chart h3{margin:0 0 12px}@media(max-width:560px){.sale-head{gap:8px}.sales-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sales-metrics strong{font-size:1.2rem}.sales-chart{padding:8px}}
@@ -20,7 +21,1494 @@ nav button[data-tab="pending"],nav button[data-tab="salesHistory"],nav button[da
 .qr-open{overflow:hidden}.qr-dialog{max-width:560px}.qr-rackbox{background:#eef4ff;padding:12px;border-radius:12px;margin-top:12px}.qr-rackbox strong{display:block;font-size:30px;color:#1d4ed8}.qr-rackbox span,#qrCounts{font-size:13px;color:#40516a}#qrReader{background:#111827;border-radius:12px;overflow:hidden;min-height:60px}#qrStatus[data-state=ok]{color:#166534;font-weight:700}#qrStatus[data-state=error]{color:#b91c1c;font-weight:700}#qrLog{font-size:13px;margin-top:10px;max-height:120px;overflow:auto}#qrLog div{padding:5px 0;border-bottom:1px solid #eee}.qr-good{color:#166534}.qr-bad{color:#b91c1c}.qr-conflict{position:fixed;inset:50% 12px auto;transform:translateY(-50%);max-height:85dvh;overflow:auto;background:#fff;border:2px solid #f59e0b;box-shadow:0 0 0 100vmax #0008;border-radius:16px;padding:16px;z-index:2;max-width:536px;margin:auto}.qr-conflict p{white-space:pre-line}.qr-dialog{position:relative}#qrRestart,#qrRetry{width:100%;margin-top:10px}
 
 .quick-print{margin-bottom:16px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.quick-print h2{font-size:17px;margin:0 0 4px}.quick-print p{margin:0;font-size:13px}.quick-print form{display:flex;align-items:flex-end;gap:8px;flex:1 1 300px;max-width:480px;margin:0}.quick-print form>div{flex:1;min-width:0}.quick-print label{margin:0 0 4px}.quick-print input{font-size:16px}.quick-print button{white-space:nowrap;min-height:44px}.quick-print #quickPrintStatus{flex-basis:100%;color:#b91c1c;font-size:13px}.quick-print #quickPrintStatus:empty{display:none}@media(max-width:480px){.quick-print{padding:14px;gap:12px}.quick-print form{max-width:none;flex-basis:100%}}
-</style></head><body><header><div class="brand"><div class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7M12 11v10M7.5 5l9 4"/></svg></div><div><h1>Склад 2.0</h1><div class="brand-sub">Управление товарами</div></div></div><span id="identity"></span></header><main><div class="warning">ТЕСТОВАЯ КОПИЯ · Продажи сохраняются только в тестовой таблице. Объявления eBay и Marketplace не изменяются.</div><div id="message" role="status" aria-live="polite"></div><section id="connection" class="card" style="max-width:650px;margin:20px auto"><h2 id="connectionTitle">Подключаем склад…</h2><p class="muted" id="connectionHint">Соединение устанавливается автоматически.</p><div class="actions"><button type="button" id="connectButton" hidden>Повторить подключение</button></div></section><section id="login" class="card" hidden><h2>Войти</h2><form id="loginForm"><label for="email">Электронная почта</label><input id="email" type="email" autocomplete="username" required><label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required><label style="display:flex;align-items:center;gap:10px;margin-top:14px"><input id="rememberLogin" type="checkbox" checked style="width:auto;flex:none;margin:0">Запомнить меня на этом устройстве</label><p class="muted" style="font-size:12px;margin:6px 0">До 30 дней. Снимите галочку на чужом или общем устройстве.</p><div class="actions"><button>Войти</button></div></form></section><div id="app" hidden><nav aria-label="Навигация по складу"><div class="nav-caption">Меню</div><button data-tab="lookup" class="active"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Поиск товаров</span></button><button data-tab="add"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8m-4-4h8"/></svg><span>Добавить товар</span></button><button data-tab="move"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg><span>Переезд в Elverta</span></button><button data-tab="sale"><span>Продать товар</span></button><button data-tab="pending"><span>Ожидают подтверждения</span></button><button data-tab="salesHistory"><span>Проданные товары</span></button><button data-tab="salesStats" id="salesStatsNav" hidden><span>Статистика продаж</span></button><button data-tab="audit" id="auditNav" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l3 3v13H5V4h3zm1 6h6m-6 4h6"/></svg><span>История действий</span></button><button class="secondary" id="refresh"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></svg><span>Обновить</span></button><button class="secondary" id="logout"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6m4-12 4 4-4 4m-5-4h9"/></svg><span>Выйти</span></button></nav><div class="stats card"><div class="stat"><span class="muted">Всего товаров</span><strong id="nAll">–</strong></div><div class="stat"><span class="muted">Без номера</span><strong id="nLegacy">–</strong></div><div class="stat"><span class="muted">Требуют проверки</span><strong id="nReview">–</strong></div></div><section id="lookup" class="tab"><div class="card quick-print"><div><h2>Печать QR-кода</h2><p class="muted">По номеру товара, без поиска и записи в таблицу.</p></div><form id="quickPrintForm" autocomplete="off"><div><label for="quickPrintNumber">Номер товара</label><input id="quickPrintNumber" inputmode="numeric" maxlength="18" placeholder="Например, 5450" required></div><button type="submit">Распечатать QR</button></form><p id="quickPrintStatus" role="status" aria-live="polite"></p></div><div class="split"><div class="card"><h2>Найти товар</h2><button type="button" id="scanLookup" class="qr-launch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8"/></svg> Найти товар по QR</button><button class="qr-launch" id="scanBatchHome" type="button">📦 Сканировать склад и товары</button><label for="search">Название или номер товара</label><input id="search" placeholder="Поиск / сканирование USB-сканером" autocomplete="off"><label><input type="checkbox" id="legacyOnly"> Без номера товара</label><label><input type="checkbox" id="reviewOnly"> Требуют проверки</label><p id="count" class="muted"></p><div id="results"></div><button id="more" class="secondary" hidden>Показать ещё</button></div><div class="card" id="details"><h2>Карточка товара</h2><p class="muted">Выберите товар.</p></div></div></section><section id="add" class="tab card" hidden><h2>Добавить товар</h2><p class="muted">Оставьте номер пустым для автоматической нумерации или введите свободный номер вручную. При сохранении система проверит его доступность. Количество и местоположение необязательны: товар можно добавить до размещения на складе.</p><form id="addForm"><label>Название товара<input name="name" required maxlength="500"></label><div class="number-preview" aria-live="polite"><div class="stat"><span class="muted" id="lastNumberLabel">Последний присвоенный номер</span><strong id="lastNumber">—</strong></div><div class="stat"><span class="muted">Следующий автоматический номер</span><strong id="nextNumber">—</strong></div></div><label>Номер товара (необязательно)<input name="itemNumber" inputmode="numeric" pattern="#?[0-9]+" maxlength="17" placeholder="Проверяем следующий номер…"></label><p id="numberHint" class="muted">Оставьте поле пустым для автоматической нумерации. Показанный номер не резервируется.</p><p class="muted">При выборе старого номера проверьте, не использовался ли он до начала ведения истории.</p><div class="grid"><label>Цена продажи ($)<input name="price" type="number" min="0" step=".01" required></label><label>Закупочная стоимость за единицу ($)<input name="cost" type="number" min="0" step=".01"></label><label>Общее количество (необязательно)<input name="quantity" type="number" min="0" step="1" placeholder="Ещё не посчитано"></label><label>Склад<select name="warehouse"><option value="unassigned">Не назначен (без локации)</option><option value="elverta">Elverta</option></select></label><label>Стеллаж / локация<input name="location" maxlength="80" placeholder="Необязательно, кроме Elverta" disabled></label><label>Склад (M)<input name="storage" maxlength="80"></label></div><label>Цвет номера (колонка I)</label><div id="addColor"></div><label>Выставлено на</label><div id="accounts" class="checks"></div><label>Примечания<textarea name="notes" maxlength="1000" rows="3"></textarea></label><div class="actions"><button type="submit" value="save">Сохранить товар</button><button type="submit" value="next" class="secondary">Сохранить и добавить следующий</button></div></form></section><section id="move" class="tab card" hidden><h2>Переезд в Elverta</h2><p class="muted">При ручном переезде в K записывается Elverta. При серийном сканировании K не меняется. В обоих режимах Q — стеллаж, R — количество в Elverta, O — общее количество (не меняется).</p><button type="button" id="scanMove" class="qr-launch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8"/></svg> Сканировать QR-код</button><button type="button" id="scanBatch" class="qr-launch">📦 Сканировать склад и товары</button><p class="muted">Сначала сканируйте QR стеллажа (L:номер), затем QR каждого товара (I:номер). Каждое сканирование переносит 1 шт. в Elverta.</p><form id="moveFind"><label>Номер товара<input id="moveId" placeholder="5067" required></label><div class="actions"><button>Найти товар</button></div></form><div id="moveDetails"></div></section><section id="sale" class="tab card" hidden><h2>Продать товар</h2><button type="button" id="scanSale" class="qr-launch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8"/></svg> Сканировать QR-код</button><button id="saleFind" class="secondary">Выбрать товар в поиске</button><div id="saleBody"></div></section><section id="pending" class="tab card" hidden><h2>Ожидают подтверждения</h2><p id="pendingCount" class="muted"></p><div id="pendingBody"></div></section><section id="salesHistory" class="tab card" hidden><h2>Проданные товары</h2><p class="muted">Все записи вкладки «продано», включая старые продажи. Даты приведены к формату ДД.ММ.ГГГГ с учётом последовательности исходных записей.</p><label>Поиск по названию, номеру, дате, сумме или аккаунту<input id="saleSearch" autocomplete="off" placeholder="Название или номер"></label><div class="grid"><label>Дата с<input id="saleFrom" type="date"></label><label>Дата по<input id="saleTo" type="date"></label></div><label><input type="checkbox" id="saleDateReview"> Только даты, требующие проверки</label><p id="historyCount" class="muted"></p><div id="historyRows"></div><button id="historyMore" class="secondary" hidden>Показать ещё</button></section><section id="salesStats" class="tab card" hidden><h2>Статистика продаж</h2><p class="muted">Только для владельца · по календарю Калифорнии</p><div id="salesMetrics" class="sales-metrics"></div><p id="monthCompare"></p><div id="dailyChart" class="sales-chart"></div><div id="monthlyChart" class="sales-chart"></div><p id="statsCoverage" class="muted"></p></section><section id="audit" class="tab card" hidden><h2>История действий</h2><div id="auditRows"></div></section></div></main><div id="qrOverlay" class="qr-overlay" hidden><section class="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qrTitle"><div class="qr-head"><h2 id="qrTitle">QR</h2><button id="qrClose" type="button" class="secondary">Закрыть</button></div><div id="qrBatchInfo" hidden><div class="qr-rackbox"><span>Стеллаж Elverta</span><strong id="qrRack">не выбран</strong><div id="qrCounts"></div></div></div><p id="qrStatus" role="status" aria-live="polite"></p><div id="qrReader"></div><button id="qrRestart" hidden>Включить камеру</button><button id="qrRetry" hidden>Повторить сохранение</button><div id="qrConflict" hidden class="qr-conflict" role="alertdialog" aria-labelledby="qrConflictTitle"><h3 id="qrConflictTitle">Товар уже на другом стеллаже</h3><p id="qrConflictInfo"></p><p id="qrConflictChange"></p><div class="actions"><button id="qrConflictYes">Добавить +1</button><button id="qrConflictNo" class="secondary">Отмена</button></div></div><div id="qrLog" aria-live="polite"></div></section></div><div id="printArea"></div><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script>
+</style></head><body><header><div class="brand"><div class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7M12 11v10M7.5 5l9 4"/></svg></div><div><h1>Склад 2.0</h1><div class="brand-sub">Управление товарами</div></div></div><span id="identity"></span></header><main><div class="warning">ТЕСТОВАЯ КОПИЯ · Продажи сохраняются только в тестовой таблице. Объявления eBay и Marketplace не изменяются.</div><div id="message" role="status" aria-live="polite"></div><section id="connection" class="card" style="max-width:650px;margin:20px auto"><h2 id="connectionTitle">Подключаем склад…</h2><p class="muted" id="connectionHint">Соединение устанавливается автоматически.</p><div class="actions"><button type="button" id="connectButton" hidden>Повторить подключение</button></div></section><section id="login" class="card" hidden><h2>Войти</h2><form id="loginForm"><label for="email">Электронная почта</label><input id="email" type="email" autocomplete="username" required><label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required><label style="display:flex;align-items:center;gap:10px;margin-top:14px"><input id="rememberLogin" type="checkbox" checked style="width:auto;flex:none;margin:0">Запомнить меня на этом устройстве</label><p class="muted" style="font-size:12px;margin:6px 0">До 30 дней. Снимите галочку на чужом или общем устройстве.</p><div class="actions"><button>Войти</button></div></form></section><div id="app" hidden><nav aria-label="Навигация по складу"><div class="nav-caption">Меню</div><button data-tab="lookup" class="active"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Поиск товаров</span></button><button data-tab="add"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8m-4-4h8"/></svg><span>Добавить товар</span></button><button data-tab="move"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg><span>Переезд в Elverta</span></button><button data-tab="sale"><span>Продать товар</span></button><button data-tab="pending"><span>Ожидают подтверждения</span></button><button data-tab="salesHistory"><span>Проданные товары</span></button><button data-tab="salesStats" id="salesStatsNav" hidden><span>Статистика продаж</span></button><button data-tab="audit" id="auditNav" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l3 3v13H5V4h3zm1 6h6m-6 4h6"/></svg><span>История действий</span></button><button class="secondary" id="refresh"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></svg><span>Обновить</span></button><button class="secondary" id="logout"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6m4-12 4 4-4 4m-5-4h9"/></svg><span>Выйти</span></button></nav><div class="stats card"><div class="stat"><span class="muted">Всего товаров</span><strong id="nAll">–</strong></div><div class="stat"><span class="muted">Без номера</span><strong id="nLegacy">–</strong></div><div class="stat"><span class="muted">Требуют проверки</span><strong id="nReview">–</strong></div></div><section id="lookup" class="tab"><div class="card quick-print"><div><h2>Печать QR-кода</h2><p class="muted">По номеру товара, без поиска и записи в таблицу.</p></div><form id="quickPrintForm" autocomplete="off"><div><label for="quickPrintNumber">Номер товара</label><input id="quickPrintNumber" inputmode="numeric" maxlength="18" placeholder="Например, 5450" required></div><button type="submit">Распечатать QR</button></form><p id="quickPrintStatus" role="status" aria-live="polite"></p></div><div class="split"><div class="card"><h2>Найти товар</h2><button type="button" id="scanLookup" class="qr-launch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8"/></svg> Найти товар по QR</button><button class="qr-launch" id="scanBatchHome" type="button">📦 Сканировать склад и товары</button><label for="search">Название или номер товара</label><input id="search" placeholder="Поиск / сканирование USB-сканером" autocomplete="off"><label><input type="checkbox" id="legacyOnly"> Без номера товара</label><label><input type="checkbox" id="reviewOnly"> Требуют проверки</label><p id="count" class="muted"></p><div id="results"></div><button id="more" class="secondary" hidden>Показать ещё</button></div><div class="card" id="details"><h2>Карточка товара</h2><p class="muted">Выберите товар.</p></div></div></section><section id="add" class="tab card" hidden><h2>Добавить товар</h2><p class="muted">Оставьте номер пустым для автоматической нумерации или введите свободный номер вручную. При сохранении система проверит его доступность. Количество и местоположение необязательны: товар можно добавить до размещения на складе.</p><form id="addForm"><label>Название товара<input name="name" required maxlength="500"></label><div class="number-preview" aria-live="polite"><div class="stat"><span class="muted" id="lastNumberLabel">Последний присвоенный номер</span><strong id="lastNumber">—</strong></div><div class="stat"><span class="muted">Следующий автоматический номер</span><strong id="nextNumber">—</strong></div></div><label>Номер товара (необязательно)<input name="itemNumber" inputmode="numeric" pattern="#?[0-9]+" maxlength="17" placeholder="Проверяем следующий номер…"></label><p id="numberHint" class="muted">Оставьте поле пустым для автоматической нумерации. Показанный номер не резервируется.</p><p class="muted">При выборе старого номера проверьте, не использовался ли он до начала ведения истории.</p><div class="grid"><label>Цена продажи ($)<input name="price" type="number" min="0" step=".01" required></label><label>Закупочная стоимость за единицу ($)<input name="cost" type="number" min="0" step=".01"></label><label>Общее количество (необязательно)<input name="quantity" type="number" min="0" step="1" placeholder="Ещё не посчитано"></label><label>Склад<select name="warehouse"><option value="unassigned">Не назначен (без локации)</option><option value="elverta">Elverta</option></select></label><label>Стеллаж / локация<input name="location" maxlength="80" placeholder="Необязательно, кроме Elverta" disabled></label><label>Склад (M)<input name="storage" maxlength="80"></label></div><label>Цвет номера (колонка I)</label><div id="addColor"></div><label>Выставлено на</label><div id="accounts" class="checks"></div><label>Примечания<textarea name="notes" maxlength="1000" rows="3"></textarea></label><div class="actions"><button type="submit" value="save">Сохранить товар</button><button type="submit" value="next" class="secondary">Сохранить и добавить следующий</button></div></form></section><section id="move" class="tab card" hidden><h2>Переезд в Elverta</h2><p class="muted">При ручном переезде в K записывается Elverta. При серийном сканировании K не меняется. В обоих режимах Q — стеллаж, R — количество в Elverta, O — общее количество (не меняется).</p><button type="button" id="scanMove" class="qr-launch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8"/></svg> Сканировать QR-код</button><button type="button" id="scanBatch" class="qr-launch">📦 Сканировать склад и товары</button><p class="muted">Сначала сканируйте QR стеллажа (L:номер), затем QR каждого товара (I:номер). Каждое сканирование переносит 1 шт. в Elverta.</p><form id="moveFind"><label>Номер товара<input id="moveId" placeholder="5067" required></label><div class="actions"><button>Найти товар</button></div></form><div id="moveDetails"></div></section><section id="sale" class="tab card" hidden><h2>Продать товар</h2><button type="button" id="scanSale" class="qr-launch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8"/></svg> Сканировать QR-код</button><button id="saleFind" class="secondary">Выбрать товар в поиске</button><div id="saleBody"></div></section><section id="pending" class="tab card" hidden><h2>Ожидают подтверждения</h2><p id="pendingCount" class="muted"></p><div id="pendingBody"></div></section><section id="salesHistory" class="tab card" hidden><h2>Проданные товары</h2><p class="muted">Все записи вкладки «продано», включая старые продажи. Даты приведены к формату ДД.ММ.ГГГГ с учётом последовательности исходных записей.</p><label>Поиск по названию, номеру, дате, сумме или аккаунту<input id="saleSearch" autocomplete="off" placeholder="Название или номер"></label><div class="grid"><label>Дата с<input id="saleFrom" type="date"></label><label>Дата по<input id="saleTo" type="date"></label></div><label><input type="checkbox" id="saleDateReview"> Только даты, требующие проверки</label><p id="historyCount" class="muted"></p><div id="historyRows"></div><button id="historyMore" class="secondary" hidden>Показать ещё</button></section><section id="salesStats" class="tab card" hidden><h2>Статистика продаж</h2><p class="muted">Только для владельца · по календарю Калифорнии</p><div id="salesMetrics" class="sales-metrics"></div><p id="monthCompare"></p><div id="dailyChart" class="sales-chart"></div><div id="monthlyChart" class="sales-chart"></div><p id="statsCoverage" class="muted"></p></section><section id="audit" class="tab card" hidden><h2>История действий</h2><div id="auditRows"></div></section></div></main><div id="qrOverlay" class="qr-overlay" hidden><section class="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qrTitle"><div class="qr-head"><h2 id="qrTitle">QR</h2><button id="qrClose" type="button" class="secondary">Закрыть</button></div><div id="qrBatchInfo" hidden><div class="qr-rackbox"><span>Стеллаж Elverta</span><strong id="qrRack">не выбран</strong><div id="qrCounts"></div></div></div><p id="qrStatus" role="status" aria-live="polite"></p><div id="qrReader"></div><button id="qrRestart" hidden>Включить камеру</button><button id="qrRetry" hidden>Повторить сохранение</button><div id="qrConflict" hidden class="qr-conflict" role="alertdialog" aria-labelledby="qrConflictTitle"><h3 id="qrConflictTitle">Товар уже на другом стеллаже</h3><p id="qrConflictInfo"></p><p id="qrConflictChange"></p><div class="actions"><button id="qrConflictYes">Добавить +1</button><button id="qrConflictNo" class="secondary">Отмена</button></div></div><div id="qrLog" aria-live="polite"></div></section></div><div id="printArea"></div><div id="labelPreview" hidden role="dialog" aria-modal="true" aria-labelledby="labelPreviewTitle"><section class="label-dialog"><h2 id="labelPreviewTitle">Печать QR-этикетки</h2><div id="labelPreviewCanvas"></div><p class="muted">Этикетка 62 × 29 мм. Выберите принтер и масштаб 100% (если доступен). Если принтер не виден, сохраните PNG и откройте в приложении принтера.</p><p id="labelPrintError" role="status"></p><div class="actions"><button type="button" id="labelPrintNow">Печатать</button><a id="labelSavePng" download="label.png">Сохранить PNG</a><button type="button" class="secondary" id="labelClose">Закрыть</button></div></section></div><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script>
+/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT.
+Bundled from qrcode-terminal 0.12.0 (Apache-2.0, Gord Tanner and contributors); local CommonJS adapter.
+MIT permission notice: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Package license:
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+*/
+const LocalLabelQR=(()=>{const modules={
+'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},
+'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}
+};const cache={};function require(name){if(cache[name])return cache[name].exports;const module={exports:{}};cache[name]=module;modules[name](module,module.exports,require);return module.exports;}return {Encoder:require('./index'),M:require('./QRErrorCorrectLevel').M};})();
+</script>
+<script>
 'use strict';
 
 const RU_MESSAGES = {"Missing configuration: ": "Отсутствует настройка: ", "Only Inventory TEST copies are allowed.": "Разрешены только тестовые копии Inventory TEST.", "Sign in required": "Необходимо войти в приложение", "Session expired or invalid. Sign in again.": "Сеанс истёк или недействителен. Войдите снова.", "Access denied": "Доступ запрещён", "Account not authorized": "Аккаунт не имеет доступа", "Run setup_ on test copy first.": "Сначала запустите setup_ на тестовой копии.", "Unexpected workbook schema": "Неожиданная структура таблицы", "T:W already contain other headers": "В T–W уже есть другие заголовки", "T:W already used": "Колонки T–W уже используются", "Duplicate technical UID": "Повторяющийся технический UID", "Unexpected audit schema": "Неожиданная структура журнала", "Elverta quantity cannot exceed total quantity": "Количество в Elverta не может превышать общее количество", "Enter a valid Elverta rack or leave blank": "Укажите допустимый стеллаж Elverta или оставьте пустым", "Enter a valid old rack or leave blank": "Укажите допустимый старый стеллаж или оставьте пустым", "Invalid accounts": "Недопустимый список аккаунтов", "Invalid item number fill color": "Недопустимый цвет номера товара", "Invalid AUTO_START_ITEM": "Недопустимая настройка AUTO_START_ITEM", "Invalid activity log JSON; owner must review before allocating an item number": "Ошибка данных журнала; владелец должен проверить его перед присвоением номера", "Item number range exhausted": "Диапазон номеров исчерпан", "Enter a valid positive whole item number": "Введите положительный целый номер товара", " is already in use or its reserved row is not empty": " уже занят или его зарезервированная строка не пуста", " appears in sales history": " есть в истории продаж", " was previously issued": " уже присваивался", "Item number #": "Номер товара #", "Owner only": "Только для владельца", "Unknown action": "Неизвестное действие", "Invalid operation ID": "Недопустимый идентификатор операции", "Operation ID conflict": "Конфликт идентификатора операции", "Already applied; refresh list": "Операция уже выполнена. Обновите список.", "Choose a valid rack for the selected warehouse, or leave location unassigned": "Укажите допустимый стеллаж для выбранного склада или оставьте локацию неназначенной", "Product no longer found; refresh": "Товар больше не найден. Обновите список.", "Product changed by another user; refresh before retry": "Товар изменён другим пользователем. Обновите список перед повтором.", "Item fill changed; refresh before retry": "Цвет номера изменился. Обновите список перед повтором.", "Assign item number first": "Сначала присвойте номер товара", "Select a new color": "Выберите новый цвет", "Item already has an identifier; owner must review it before assigning a number": "У товара уже есть идентификатор. Владелец должен проверить его перед присвоением номера.", "Total quantity cannot be less than Elverta quantity": "Общее количество не может быть меньше количества в Elverta", "Use relocation or owner stock review for this product": "Используйте переезд или проверку остатков владельцем", "Enter actual old rack, or use Relocate for Elverta": "Введите фактический старый стеллаж или используйте переезд в Elverta", "Owner must reconcile this record first: ": "Владелец должен сначала проверить товар: ", "Not enough verified old stock": "Недостаточно подтверждённого остатка на старом складе", "Enter actual rack number": "Введите фактический номер стеллажа", "Only one Elverta rack per product is supported": "Для одного товара поддерживается только один стеллаж Elverta", "Total quantity (O) not entered or invalid. You can still list or edit this product.": "Общее количество (O) не указано или некорректно. Товар всё равно можно выставить или изменить.", "Invalid Elverta quantity R.": "Некорректное количество в Elverta (R).", "Elverta stock exceeds total.": "Количество в Elverta превышает общее количество.", "Location is Elverta but R is explicitly zero; verify physical stock.": "Локация Elverta, но R явно равно нулю. Проверьте фактический остаток.", "Elverta quantity exists but K is not Elverta; owner must verify.": "Количество в Elverta указано, но K не равно Elverta. Требуется проверка владельцем.", "Elverta rack missing or uncertain.": "Стеллаж Elverta не указан или неизвестен.", "Ambiguous location; owner must verify.": "Неоднозначная локация. Требуется проверка владельцем.", "Elverta rack/quantity needs review.": "Проверьте стеллаж и количество в Elverta.", "INVALID_LOGIN_CREDENTIALS": "Неверная почта или пароль", "EMAIL_NOT_FOUND": "Пользователь не найден", "INVALID_PASSWORD": "Неверный пароль", "USER_DISABLED": "Аккаунт отключён", "TOO_MANY_ATTEMPTS_TRY_LATER": "Слишком много попыток. Повторите позже.", "INVALID_EMAIL": "Некорректная электронная почта", "OPERATION_NOT_ALLOWED": "Вход этим способом не разрешён", "TOKEN_EXPIRED": "Сеанс истёк. Войдите снова.", "INVALID_REFRESH_TOKEN": "Сеанс недействителен. Войдите снова.", "API_KEY_INVALID": "Некорректный ключ Firebase", "Failed to fetch": "Не удалось подключиться. Проверьте интернет.", "Invalid product name": "Некорректное поле: название товара", "Invalid quantity": "Некорректное поле: количество", "Invalid total quantity": "Некорректное поле: общее количество", "Invalid total": "Некорректное поле: общее количество", "Invalid Elverta quantity": "Некорректное поле: количество в Elverta", "Invalid Elverta rack": "Некорректное поле: стеллаж Elverta", "Invalid old rack": "Некорректное поле: старый стеллаж", "Invalid rack": "Некорректное поле: стеллаж", "Invalid price": "Некорректное поле: цена", "Invalid purchase cost": "Некорректное поле: закупочная стоимость", "Invalid storage": "Некорректное поле: склад", "Invalid notes": "Некорректное поле: примечания", "Invalid quantity to move": "Некорректное поле: количество для перемещения"};
@@ -118,15 +1606,34 @@ async function loadNumbering(){resetNumbering();try{const a=await rpc('numbering
 async function load(){const a=await rpc('list');role=a.user.role;scanSession=a.scanSession||null;items=a.items.concat(a.legacyItems||[]);$('identity').textContent=a.user.email+' · '+(role==='owner'?'Владелец':'Сотрудник');$('auditNav').hidden=role!=='owner';$('salesStatsNav').hidden=role!=='owner';updateStats();drawResults();drawDetails();drawMove();}
 async function mutate(action,p){const key=JSON.stringify([action,p]);let op=opByPayload.get(key);if(!op){op=crypto.randomUUID();opByPayload.set(key,op);}const a=await rpc(action,{...p,op});const i=items.findIndex(x=>x.uid===a.item.uid);if(i<0)items.push(a.item);else items[i]=a.item;opByPayload.delete(key);selected=a.item.uid;updateStats();drawResults();drawDetails();drawMove();message(`Сохранено · ${a.item.name} · #${a.item.id||'не назначен'}${a.replayed?' (уже выполнено)':''}`);editSound(true);return a.item;}
 async function loadAudit(){const a=await rpc('audit'),d=$('auditRows');d.replaceChildren();for(const r of a){const box=el('details');box.append(el('summary',`${r[1]} · ${r[3]} · ${actionLabel(r[4])}`),el('pre',`До: ${auditText(r[6])}\nПосле: ${auditText(r[7])}`));d.append(box);}if(!a.length)d.append(el('p','Действий пока нет.'));}
-function printLabel(id){const a=$('printArea');a.replaceChildren();const q=el('div');a.append(q,el('span','#'+id));if(typeof QRCode==='undefined'){message('Библиотека QR недоступна. Обновите страницу и повторите.','error');return;}new QRCode(q,{text:'I:'+id,width:85,height:85,correctLevel:QRCode.CorrectLevel.M});setTimeout(()=>window.print(),150);}
+function labelCanvas(id){
+ const qr=new LocalLabelQR.Encoder(-1,LocalLabelQR.M);qr.addData('I:'+id);qr.make();
+ const canvas=document.createElement('canvas');canvas.width=744;canvas.height=348;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','QR-код товара №'+id);
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Не удалось создать изображение.');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,744,348);ctx.fillStyle='#000';
+ const count=qr.getModuleCount(),scale=Math.floor(288/(count+8)),size=(count+8)*scale,x=18+Math.floor((288-size)/2)+4*scale,y=Math.floor((348-size)/2)+4*scale;
+ for(let row=0;row<count;row++)for(let col=0;col<count;col++)if(qr.isDark(row,col))ctx.fillRect(x+col*scale,y+row*scale,scale,scale);
+ const text='#'+id;let font=80;ctx.font='bold '+font+'px Arial, sans-serif';while(ctx.measureText(text).width>400&&font>20){font--;ctx.font='bold '+font+'px Arial, sans-serif';}ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,522,174);
+ return canvas;
+}
+let labelReturnFocus=null;
+function closeLabelPreview(){const overlay=$('labelPreview');if(overlay.hidden)return;overlay.hidden=true;$('labelPreviewCanvas').replaceChildren();$('printArea').replaceChildren();$('labelSavePng').removeAttribute('href');if(labelReturnFocus?.isConnected)labelReturnFocus.focus();labelReturnFocus=null;}
+function printLabel(id){
+ try{const value=quickPrintId(id);if(!value)throw Error('Некорректный номер товара.');const canvas=labelCanvas(value),copy=document.createElement('canvas');copy.width=canvas.width;copy.height=canvas.height;copy.getContext('2d').drawImage(canvas,0,0);copy.setAttribute('role','img');copy.setAttribute('aria-label','QR-код товара №'+value);
+ const link=$('labelSavePng');link.href=canvas.toDataURL('image/png');link.download='QR-'+value+'.png';$('printArea').replaceChildren(canvas);$('labelPreviewCanvas').replaceChildren(copy);$('labelPreviewTitle').textContent='QR-этикетка №'+value;$('labelPrintError').textContent='';labelReturnFocus=document.activeElement;$('labelPreview').hidden=false;$('labelPrintNow').focus();return true;
+ }catch(err){message('Не удалось подготовить QR-код: '+(err.message||err),'error');return false;}
+}
+$('labelPrintNow').onclick=()=>{try{if(!$('printArea').firstChild)throw Error('Сначала создайте этикетку.');window.print();}catch(err){$('labelPrintError').textContent='Не удалось вызвать печать. Сохраните PNG и распечатайте через приложение принтера.';}};
+$('labelClose').onclick=closeLabelPreview;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('labelPreview').hidden){e.preventDefault();closeLabelPreview();}});
 
 function quickPrintId(value){const raw=norm(value);if(!/^\d{1,15}$/.test(raw)||!Number.isSafeInteger(Number(raw))||Number(raw)<1)return '';return String(Number(raw));}
-$('quickPrintForm').addEventListener('submit',e=>{e.preventDefault();const status=$('quickPrintStatus'),input=$('quickPrintNumber'),id=quickPrintId(input.value);status.textContent='';if(!id){status.textContent='Введите положительный целый номер товара (до 15 цифр).';input.focus();return;}if(typeof QRCode==='undefined'){status.textContent='Библиотека QR недоступна. Обновите страницу и повторите.';return;}try{printLabel(id);}catch(err){status.textContent='Не удалось подготовить QR-код. Повторите попытку.';}});
+$('quickPrintForm').addEventListener('submit',e=>{e.preventDefault();const status=$('quickPrintStatus'),input=$('quickPrintNumber'),id=quickPrintId(input.value);status.textContent='';if(!id){status.textContent='Введите положительный целый номер товара (до 15 цифр).';input.focus();return;}if(!printLabel(id))status.textContent='Не удалось подготовить QR-код. Повторите попытку.';});
 $('quickPrintNumber').addEventListener('input',()=>{$('quickPrintStatus').textContent='';});
 function showSignedIn(text){$('login').hidden=true;$('app').hidden=false;message(text);}
 $('loginForm').onsubmit=e=>{e.preventDefault();run(async()=>{session++;rememberUntil=0;forgetLogin();token=refreshToken='';try{apiKey=(await call('publicConfig')).apiKey;if(!apiKey)throw Error('Не настроен ключ Firebase API');const a=await authRequest('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(apiKey),{email:$('email').value.trim(),password:$('password').value,returnSecureToken:true});token=a.idToken;refreshToken=a.refreshToken;await load();let saved=true;if($('rememberLogin').checked){rememberUntil=Date.now()+LOGIN_TTL;saved=saveRemembered();}showSignedIn(saved?'Вход выполнен':'Вход выполнен. Браузер не разрешает запомнить сеанс на этом устройстве.');}catch(e){token=refreshToken='';rememberUntil=0;forgetLogin();throw e;}finally{$('password').value='';}});};
 async function restoreLogin(){const saved=readRemembered();if(!saved)return;await run(async()=>{message('Восстанавливаем вход…');session++;try{apiKey=(await call('publicConfig')).apiKey;if(!apiKey)throw Error('Не настроен ключ Firebase API');if(saved.project!==apiKey){forgetLogin();message('Войдите в приложение');return;}rememberUntil=saved.until;refreshToken=saved.refreshToken;await getFreshToken();await load();showSignedIn('Вход восстановлен');}catch(e){token=refreshToken='';if(permanentAuthError(e)){rememberUntil=0;forgetLogin();message('Сеанс завершён. Войдите снова.','error');}else{rememberUntil=0;message('Не удалось восстановить вход. Проверьте интернет и обновите страницу или войдите вручную.','error');}}});}
-$('logout').onclick=()=>{$('quickPrintForm').reset();$('quickPrintStatus').textContent='';session++;scanSession=null;rememberUntil=0;forgetLogin();refreshing=null;token=refreshToken=role=selected=moving='';items=[];opByPayload.clear();clearSalesUI();$('identity').textContent='';$('app').hidden=true;$('login').hidden=false;$('results').replaceChildren();$('details').replaceChildren();$('moveDetails').replaceChildren();$('auditRows').replaceChildren();$('addForm').reset();addColor.reset();syncWarehouse();resetNumbering();tab('lookup');message('Вы вышли из приложения');};
+$('logout').onclick=()=>{closeLabelPreview();$('quickPrintForm').reset();$('quickPrintStatus').textContent='';session++;scanSession=null;rememberUntil=0;forgetLogin();refreshing=null;token=refreshToken=role=selected=moving='';items=[];opByPayload.clear();clearSalesUI();$('identity').textContent='';$('app').hidden=true;$('login').hidden=false;$('results').replaceChildren();$('details').replaceChildren();$('moveDetails').replaceChildren();$('auditRows').replaceChildren();$('addForm').reset();addColor.reset();syncWarehouse();resetNumbering();tab('lookup');message('Вы вышли из приложения');};
 $('refresh').onclick=()=>run(async()=>{await load();if(!$('add').hidden)await loadNumbering();if(!$('pending').hidden)await loadPendingSales();if(!$('salesHistory').hidden)await loadSalesHistory();if(!$('salesStats').hidden)await loadSalesStats();message('Данные склада обновлены');});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));for(const id of ['search','legacyOnly','reviewOnly'])$(id).addEventListener('input',()=>{limit=40;drawResults();});$('more').onclick=()=>{limit+=40;drawResults();};
 for(const name of ["eBay Vitalik", "eBay Liza", "Marketplace Liza", "Marketplace Vitalik old", "Marketplace Vitalik new"]){const l=el('label'),i=el('input');i.type='checkbox';i.name='accounts';i.value=name;l.append(i,document.createTextNode(' '+accountLabel(name)));$('accounts').append(l);}
@@ -180,4 +1687,4 @@ window.addEventListener('beforeunload',e=>{if(qrQueue.length||qrConflict||qrSend
 $('connectButton').onclick=()=>initializeBackend();
 initializeBackend();
 
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></body></html>
+</script></body></html>
