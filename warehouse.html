@@ -35,35 +35,29 @@ const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.cr
 let token='',refreshToken='',apiKey='',role='',items=[],selected='',moving='',limit=40,busy=false,session=0,opByPayload=new Map();
 const SERVER_URL='https://script.google.com/macros/s/AKfycbyrSnIiI2O6pJp-QK2bzoyhpYE9M2bb6K2uY4BH6bGHY87gM_NtzNp9f-qRNhTcQfRSlA/exec';
 const CONNECTION_KEY='inventory2.warehouse33.backend';
-let bridgeFrame=null,bridgeNonce='',bridgePeer=null,bridgePeerOrigin='',bridgePromise=null,bridgeResolve=null,bridgeReject=null,bridgeDeadline=0;
-const bridgeCalls=new Map();
-function backendUrl(raw){const u=new URL(String(raw).trim());if(u.origin!=='https://script.google.com'||!/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)||u.username||u.password)throw Error('Вставьте ссылку Web app URL из вашего Apps Script, которая заканчивается на /exec.');return u.origin+u.pathname;}
-function fromFrame(w){try{for(let i=0;w&&i<8;i++){if(w===bridgeFrame?.contentWindow)return true;const p=w.parent;if(p===w)return false;w=p;}}catch(_){}return false;}
-function googleBridgeOrigin(origin){try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||u.hostname.endsWith('-script.googleusercontent.com'));}catch(_){return false;}}
-window.addEventListener('message',e=>{
- const m=e.data;if(!m||m.nonce!==bridgeNonce||!bridgeNonce||!googleBridgeOrigin(e.origin)||!fromFrame(e.source))return;
- if(m.type==='warehouse33-ready'){
-  if(bridgePeer&&bridgePeer!==e.source)return;
-  bridgePeer=e.source;bridgePeerOrigin=e.origin;clearTimeout(bridgeDeadline);bridgeResolve?.();return;
- }
- if(e.source!==bridgePeer||e.origin!==bridgePeerOrigin||m.type!=='warehouse33-result')return;
- const p=bridgeCalls.get(m.id);if(!p)return;clearTimeout(p.timer);bridgeCalls.delete(m.id);if(m.ok)p.resolve(m.value);else p.reject(Error(m.error||'Ошибка сервера'));
-});
-function connectBackend(url){
- clearTimeout(bridgeDeadline);bridgeReject?.(Error('Соединение изменено'));bridgeFrame?.remove();bridgePeer=null;bridgePeerOrigin='';
- for(const p of bridgeCalls.values()){clearTimeout(p.timer);p.reject(Error('Соединение изменено'));}bridgeCalls.clear();
- bridgeNonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
- bridgePromise=new Promise((resolve,reject)=>{bridgeResolve=resolve;bridgeReject=reject;});bridgePromise.catch(()=>{});
- const u=new URL(backendUrl(url));u.searchParams.set('warehouseBridge','33');u.searchParams.set('n',bridgeNonce);
- bridgeFrame=document.createElement('iframe');bridgeFrame.title='Служебное соединение с Google Sheets';bridgeFrame.style.cssText='position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;';bridgeFrame.setAttribute('aria-hidden','true');bridgeFrame.tabIndex=-1;bridgeFrame.referrerPolicy='no-referrer';bridgeFrame.src=u.href;document.body.append(bridgeFrame);
- bridgeDeadline=setTimeout(()=>{if(!bridgePeer)bridgeReject(Error('Нет связи с сервером. Проверьте новую версию Deploy и доступ Anyone. Если браузер блокирует служебное соединение, используйте прежнее приложение v32.'));},20000);
- return bridgePromise;
+let directBackend='';
+function backendUrl(raw){const u=new URL(String(raw).trim());if(u.origin!=='https://script.google.com'||!/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)||u.username||u.password)throw Error('Некорректный адрес сервера.');return u.origin+u.pathname;}
+function connectBackend(url){directBackend=backendUrl(url);}
+async function call(name,...args){
+ if(!directBackend)throw Error('Сначала подключите сервер.');
+ const id=crypto.randomUUID(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);
+ const uncertain=name==='rpc'?' Результат операции неизвестен. Проверьте данные перед повтором.':' Проверьте Deploy и доступ Anyone.';
+ try{
+  let response;
+  try{response=await fetch(directBackend,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({protocol:'warehouse36',id,method:name,args}),signal:controller.signal});}
+  catch(e){throw Error((e.name==='AbortError'?'Сервер не ответил.':'Нет связи с сервером (HTTPS/CORS).')+uncertain);}
+  if(!response.ok)throw Error('Сервер вернул HTTP '+response.status+'.'+uncertain);
+  let m;try{m=await response.json();}catch(e){throw Error('Сервер вернул не JSON. Проверьте, что Code.gs v36 развёрнут.'+uncertain);}
+  if(m?.protocol!=='warehouse36')throw Error('Версия сервера не соответствует v36.'+uncertain);
+  if(m.ok!==true)throw Error(m.error||'Ошибка сервера');
+  if(m.id!==id)throw Error('Ответ не соответствует запросу.'+uncertain);
+  return m.value;
+ }finally{clearTimeout(timer);}
 }
-async function call(name,...args){if(!bridgePromise)throw Error('Сначала подключите сервер.');await bridgePromise;if(!bridgePeer)throw Error('Нет связи с сервером');const id=crypto.randomUUID();return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{bridgeCalls.delete(id);reject(Error('Сервер не ответил. Проверьте связь и повторите операцию с теми же данными.'));},45000);bridgeCalls.set(id,{resolve,reject,timer});try{bridgePeer.postMessage({type:'warehouse33-call',nonce:bridgeNonce,id,method:name,args},bridgePeerOrigin);}catch(e){clearTimeout(timer);bridgeCalls.delete(id);reject(e);}});}
 async function initializeBackend(){
  $('connectButton').disabled=true;$('connectButton').hidden=true;$('connectionTitle').textContent='Подключаем склад…';$('connectionHint').textContent='Соединение устанавливается автоматически.';$('login').hidden=true;$('connection').hidden=false;message('Подключаем сервер…');
  try{const url=backendUrl(SERVER_URL);await connectBackend(url);const c=await call('publicConfig');if(!c?.apiKey)throw Error('Не настроен Firebase в Apps Script.');try{const prev=localStorage.getItem(CONNECTION_KEY);if(prev&&prev!==url)forgetLogin();localStorage.setItem(CONNECTION_KEY,url);}catch(_){}$('connection').hidden=true;$('login').hidden=false;message('Сервер подключён');await restoreLogin();}
- catch(e){message(e.message||String(e),'error');$('connection').hidden=false;$('connectionTitle').textContent='Не удалось подключиться';$('connectionHint').textContent='Проверьте интернет и повторите подключение. Если ошибка сохраняется, обратитесь к владельцу склада.';$('connectButton').hidden=false;}
+ catch(e){message(e.message||String(e),'error');$('connection').hidden=false;$('connectionTitle').textContent='Не удалось подключиться';$('connectionHint').textContent='Проверьте, что Code.gs v36 опубликован через Deploy → New version, а доступ установлен Anyone. Затем повторите подключение.';$('connectButton').hidden=false;}
  finally{$('connectButton').disabled=false;}
 }
 
